@@ -1,0 +1,20 @@
+@model WebFormG1.Models.DashboardModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="welcome-card dashboard-card">
+    <p class="eyebrow">ACCOUNT DASHBOARD</p>
+    <h1>Welcome, @Model.Username!</h1>
+    <p class="lead">Your account is ready. You can update your personal details or log out below.</p>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <div class="dashboard-actions">
+        @Html.ActionLink("Edit registration", "Register", "Home", null, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Log out", "Logout", "Home", null, new { @class = "btn btn-danger ml-2" })
+    </div>
+</div>

@@ -1,0 +1,299 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.form-control::placeholder {
+    color: #a0aec0;
+}
+
+.recovery-option {
+    font-weight: normal;
+    margin-right: 20px;
+}
+
+.recovery-option input {
+    margin-right: 5px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+body {
+    background: linear-gradient(135deg, #eef4fb 0%, #f8fafc 55%, #e8f0fa 100%);
+    color: #263238;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+.app-navbar {
+    background: linear-gradient(135deg, #173b67, #2563a6);
+    box-shadow: 0 2px 8px rgba(23, 59, 103, 0.25);
+    padding-bottom: 12px;
+    padding-top: 12px;
+}
+
+.app-navbar .navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.app-navbar .nav-link {
+    border-radius: 6px;
+    margin-left: 5px;
+    padding-left: 12px;
+    padding-right: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.body-content {
+    min-height: 100vh;
+    padding-top: 35px;
+}
+
+.home-card,
+.form-card,
+.welcome-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(35, 55, 80, 0.10);
+    margin: 20px auto 35px;
+    padding: 36px;
+    width: 100%;
+}
+
+h1 {
+    color: #173b67;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+}
+
+.form-card h1,
+.welcome-card h1 {
+    text-align: center;
+}
+
+.text-muted {
+    color: #718096 !important;
+    line-height: 1.6;
+}
+
+.form-control {
+    border-color: #d3dce6;
+    border-radius: 6px;
+    min-height: 40px;
+}
+
+.form-control:focus {
+    border-color: #3276b1;
+    box-shadow: 0 0 0 0.15rem rgba(50, 118, 177, 0.18);
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 9px 18px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus {
+    box-shadow: 0 4px 10px rgba(35, 55, 80, 0.16);
+    transform: translateY(-1px);
+}
+
+.app-footer {
+    border-top: 1px solid #dfe6ee;
+    color: #718096;
+    margin-top: 30px;
+    padding: 18px 0;
+    text-align: center;
+}
+
+.home-card {
+    text-align: center;
+}
+
+.form-card {
+    border-top: 4px solid #3276b1;
+    max-width: 520px;
+}
+
+.form-card::before,
+.welcome-card::before {
+    color: #3276b1;
+    content: "ACCOUNT SYSTEM";
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.form-card-wide {
+    max-width: 850px;
+}
+
+.welcome-card {
+    max-width: 650px;
+    text-align: center;
+}
+
+.dashboard-card {
+    border-top: 4px solid #2f9e66;
+    padding-bottom: 42px;
+    padding-top: 42px;
+}
+
+.eyebrow {
+    color: #3276b1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.dashboard-actions {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.recovery-option {
+    background-color: #f7f9fc;
+    border: 1px solid #dfe6ee;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+    padding: 9px 13px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.recovery-option:hover {
+    background-color: #eef4fb;
+    border-color: #9db9d5;
+}
+
+.recovery-field:disabled {
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.action-row {
+    margin-top: 35px;
+}
+
+.form-row {
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.form-row > [class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.action-row h2 {
+    font-size: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    max-width: none;
+}
+
+.form-card h3 {
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 1.15rem;
+    margin-top: 25px;
+    padding-bottom: 8px;
+}
+
+.hint {
+    background-color: #f1f8ff;
+    border-radius: 4px;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.form-card a,
+.welcome-card a {
+    font-weight: 600;
+}
+
+.alert {
+    border: 0;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+.text-danger {
+    display: block;
+    margin-top: 4px;
+}
+
+@media (max-width: 576px) {
+    .body-content {
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-top: 18px;
+    }
+
+    .home-card,
+    .form-card,
+    .welcome-card {
+        margin-top: 10px;
+        padding: 24px 20px;
+    }
+
+    .dashboard-actions .btn {
+        display: block;
+        margin: 10px 0 0 !important;
+        width: 100%;
+    }
+
+    .dashboard-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+}

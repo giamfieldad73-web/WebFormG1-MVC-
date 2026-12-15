@@ -1,0 +1,66 @@
+@model WebFormG1.Models.RegisterModel
+@{
+    ViewBag.Title = "Registration";
+}
+
+<div class="form-card form-card-wide">
+    <h1>Personal registration</h1>
+    <p class="text-muted">Enter your personal details. Your username and password were created during sign up.</p>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Please correct the following:", new { @class = "alert alert-danger" })
+
+        <h3>Personal details</h3>
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                @Html.LabelFor(m => m.FirstName)
+                @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group col-md-4">
+                @Html.LabelFor(m => m.MiddleName)
+				@Html.TextBoxFor(m => m.MiddleName, new { @class = "form-control", placeholder = "Optional" })
+            </div>
+            <div class="form-group col-md-4">
+                @Html.LabelFor(m => m.LastName)
+                @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                @Html.LabelFor(m => m.Birthday)
+                @Html.TextBoxFor(m => m.Birthday, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.Birthday, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group col-md-8">
+                @Html.LabelFor(m => m.Address)
+                @Html.TextBoxFor(m => m.Address, new { @class = "form-control", placeholder = "House number and street" })
+                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.Barangay)
+                @Html.TextBoxFor(m => m.Barangay, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Barangay, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.Municipality)
+                @Html.TextBoxFor(m => m.Municipality, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Municipality, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        @Html.ActionLink("Cancel", Model != null && Model.IsEditing ? "Dashboard" : "CancelRegistration", "Home", null, new { @class = "btn btn-secondary ml-2" })
+    }
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,10 @@
+@{
+    ViewBag.Title = "Profile";
+}
+
+<div class="welcome-card">
+    <h1>Welcome, @ViewBag.Username!</h1>
+    <p>You are now logged in. This is the page shown after a successful login.</p>
+    <p class="text-muted">A database can be connected here later to display saved registration information.</p>
+    @Html.ActionLink("Log out", "Logout", "Home", null, new { @class = "btn btn-danger" })
+</div>

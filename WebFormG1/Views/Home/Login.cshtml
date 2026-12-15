@@ -1,0 +1,42 @@
+@model WebFormG1.Models.LoginModel
+@{
+    ViewBag.Title = "Log in";
+}
+
+<div class="form-card">
+    <h1>Log in</h1>
+    <p class="text-muted">Use your account to continue.</p>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { autocomplete = "off" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Please correct the following:", new { @class = "alert alert-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Username)
+            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Enter username", autocomplete = "off" })
+            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter password", autocomplete = "new-password" })
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    }
+
+    <p class="hint">Use an account created from the registration form.</p>
+    <p>@Html.ActionLink("Forgot password?", "ForgotPassword")</p>
+    <p>New user? @Html.ActionLink("Create an account", "SignUp")</p>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
